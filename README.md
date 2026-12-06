@@ -3,7 +3,7 @@
   <img src="https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white" alt="PHP 8.3">
   <img src="https://img.shields.io/badge/Telegram-Bot_API-26A5E4?logo=telegram&logoColor=white" alt="Telegram Bot API">
   <img src="https://img.shields.io/badge/Firefly_III-API_v1-0B4F6C" alt="Firefly III">
-  <img src="https://img.shields.io/badge/tests-31-brightgreen" alt="Tests">
+  <img src="https://img.shields.io/badge/tests-34-brightgreen" alt="Tests">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="License">
 </p>
 
@@ -40,7 +40,7 @@ bot  > ✅ Transaksi terakhir (ID: 1234) berhasil dihapus dari Firefly III.
 | Feature | Detail |
 |---|---|
 | **Natural-language parsing** | Amounts: `25000`, `Rp 35.000`, `40rb`, `1,5jt`, `25k`. Dates: `hari ini`, `kemarin`, `kemarin lusa`, `3 sept`, `3/9`, `3/9/2025` (future dates without a year roll back). |
-| **Income vs expense** | A leading `+` marks a deposit; everything else is a withdrawal. |
+| **Income vs expense** | A `+` right before the amount (`+5000000 Gaji`, `ck +7000`) marks a deposit; everything else, including `nasi+ayam`, is a withdrawal. |
 | **Source account detection** | `tf` / `trf` / `transfer` / `qris` → `Mandiri`; otherwise `dompet`. |
 | **Firefly III sync** | Creates real transactions through `/api/v1/transactions` (`apply_rules` + `fire_webhooks` enabled). |
 | **`/undo`** | Deletes the last transaction created through the bot (cached for 1 hour per chat). |
@@ -116,7 +116,7 @@ The endpoint must be publicly reachable over HTTPS (ngrok / Cloudflare Tunnel is
 php artisan test
 ```
 
-**31 tests** cover amount/date/source parsing, the Firefly III client (`Http::fake()`), the Telegram client, and the webhook (secret validation, chat allowlist, `update_id` dedupe, `/undo`, upstream errors).
+**34 tests** cover amount/date/source parsing, the Firefly III client (`Http::fake()`), the Telegram client, and the webhook (secret validation, chat allowlist, `update_id` dedupe, `/undo`, upstream errors).
 
 ## 🏗️ Structure
 

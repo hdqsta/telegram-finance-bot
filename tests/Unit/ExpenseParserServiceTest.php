@@ -186,6 +186,37 @@ class ExpenseParserServiceTest extends TestCase
         $this->assertEquals('gorengan', $res5['description']);
     }
 
+    public function test_plus_before_amount_mid_message_is_a_deposit(): void
+    {
+        $result = $this->parser->parse('ganti uang transfer +15k');
+
+        $this->assertNotNull($result);
+        $this->assertEquals('deposit', $result['type']);
+        $this->assertEquals(15000, $result['amount']);
+        $this->assertEquals('ganti uang', $result['description']);
+        $this->assertEquals('Mandiri', $result['source_account']);
+    }
+
+    public function test_plus_inside_text_is_not_a_deposit(): void
+    {
+        $result = $this->parser->parse('nasi+ayam 20rb');
+
+        $this->assertNotNull($result);
+        $this->assertEquals('withdrawal', $result['type']);
+        $this->assertEquals(20000, $result['amount']);
+        $this->assertEquals('nasi+ayam', $result['description']);
+    }
+
+    public function test_fraction_before_unit_is_not_a_date(): void
+    {
+        $result = $this->parser->parse('beli 1/2 kg gula 8rb');
+
+        $this->assertNotNull($result);
+        $this->assertEquals(8000, $result['amount']);
+        $this->assertEquals('2026-09-27', $result['date']);
+        $this->assertEquals('beli 1/2 kg gula', $result['description']);
+    }
+
     public function test_returns_null_for_invalid_input(): void
     {
         $result = $this->parser->parse('Hello world tanpa angka');
