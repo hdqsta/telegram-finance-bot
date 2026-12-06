@@ -3,7 +3,7 @@
   <img src="https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white" alt="PHP 8.3">
   <img src="https://img.shields.io/badge/Telegram-Bot_API-26A5E4?logo=telegram&logoColor=white" alt="Telegram Bot API">
   <img src="https://img.shields.io/badge/Firefly_III-API_v1-0B4F6C" alt="Firefly III">
-  <img src="https://img.shields.io/badge/tests-31-brightgreen" alt="Tests">
+  <img src="https://img.shields.io/badge/tests-33-brightgreen" alt="Tests">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="License">
 </p>
 
@@ -116,7 +116,7 @@ The endpoint must be publicly reachable over HTTPS (ngrok / Cloudflare Tunnel is
 php artisan test
 ```
 
-**31 tests** cover amount/date/source parsing, the Firefly III client (`Http::fake()`), the Telegram client, and the webhook (secret validation, chat allowlist, `update_id` dedupe, `/undo`, upstream errors).
+**33 tests** cover amount/date/source parsing, the Firefly III client (`Http::fake()`), the Telegram client, and the webhook (secret validation, chat allowlist, `update_id` dedupe, `/undo`, upstream errors).
 
 ## 🏗️ Structure
 

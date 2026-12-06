@@ -21,9 +21,10 @@ class ExpenseParserService
 
         // Determine transaction type (default: withdrawal / pengeluaran)
         $type = 'withdrawal';
-        if (str_contains($text, '+')) {
+        // Only a leading "+" marks income; "nasi+ayam" is still an expense.
+        if (str_starts_with($text, '+')) {
             $type = 'deposit';
-            $text = str_replace('+', '', $text);
+            $text = ltrim(substr($text, 1));
         }
 
         // 1. Extract Date first (so date numbers like 3/9 don't get confused as amounts)
@@ -80,7 +81,7 @@ class ExpenseParserService
     private function extractAmount(string &$text): ?float
     {
         // 1. Priority: Suffixed or Rp-prefixed amount (e.g. Rp35.000, 40rb, 1.5jt, 25k)
-        $suffixedPattern = '/(?:Rp\.?\s*)?(\d+(?:[\.,]\d+)*(?:\s*(?:k|rb|ribu|jt|juta))?)/i';
+        $suffixedPattern = '/(?:Rp\.?\s*)?(\d+(?:[\.,]\d+)*(?:\s*(?:k|rb|ribu|jt|juta)\b)?)/i';
         if (preg_match_all($suffixedPattern, $text, $matches, PREG_SET_ORDER)) {
             foreach ($matches as $match) {
                 $raw = $match[0];
@@ -152,7 +153,9 @@ class ExpenseParserService
         }
 
         // 3. Check numeric date (e.g., "3/9", "03-09", "3/9/2025")
-        $numericDatePattern = '/\b(\d{1,2})[\/-](\d{1,2})(?:[\/-](\d{4}))?\b/i';
+        // A fraction followed by a unit ("1/2 kg") is a quantity, not a date.
+        // shortcut: fixed unit list, extend it when a new unit shows up in real messages.
+        $numericDatePattern = '/\b(\d{1,2})[\/-](\d{1,2})(?:[\/-](\d{4}))?\b(?!\s*(?:kg|gr|g|ons|l|lt|liter|ml|lusin|porsi|pcs|buah|bks|gelas|botol)\b)/i';
         if (preg_match($numericDatePattern, $text, $matches)) {
             $day = (int) $matches[1];
             $month = (int) $matches[2];
