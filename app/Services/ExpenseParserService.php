@@ -21,10 +21,12 @@ class ExpenseParserService
 
         // Determine transaction type (default: withdrawal / pengeluaran)
         $type = 'withdrawal';
-        // Only a leading "+" marks income; "nasi+ayam" is still an expense.
-        if (str_starts_with($text, '+')) {
+        // "+" right before an amount marks income ("+5000000 Gaji", "ck mia +7000");
+        // a "+" between words ("nasi+ayam") does not.
+        $depositPattern = '/(^|\s)\+\s*(?=(?:Rp\.?\s*)?\d)/i';
+        if (preg_match($depositPattern, $text)) {
             $type = 'deposit';
-            $text = ltrim(substr($text, 1));
+            $text = (string) preg_replace($depositPattern, '$1', $text, 1);
         }
 
         // 1. Extract Date first (so date numbers like 3/9 don't get confused as amounts)

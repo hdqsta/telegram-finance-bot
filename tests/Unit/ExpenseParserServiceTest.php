@@ -186,6 +186,17 @@ class ExpenseParserServiceTest extends TestCase
         $this->assertEquals('gorengan', $res5['description']);
     }
 
+    public function test_plus_before_amount_mid_message_is_a_deposit(): void
+    {
+        $result = $this->parser->parse('ganti uang transfer +15k');
+
+        $this->assertNotNull($result);
+        $this->assertEquals('deposit', $result['type']);
+        $this->assertEquals(15000, $result['amount']);
+        $this->assertEquals('ganti uang', $result['description']);
+        $this->assertEquals('Mandiri', $result['source_account']);
+    }
+
     public function test_plus_inside_text_is_not_a_deposit(): void
     {
         $result = $this->parser->parse('nasi+ayam 20rb');
